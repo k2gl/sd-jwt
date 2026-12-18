@@ -170,6 +170,10 @@ JSON parts, as Section 8.1 requires.
   and leeway are constructor parameters with safe defaults; Key Binding is decided by the
   Verifier's policy, never by what the Holder sent.
 
+## Further reading
+
+- [Verifying presentations in an application](docs/presentation-policy.md)
+
 ## License
 
 MIT © [Nick Harin](https://github.com/k2gl)
