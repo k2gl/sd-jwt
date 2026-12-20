@@ -29,6 +29,16 @@ final class SdJwtVerifierTest extends SdJwtTestCase
 {
     private const RFC_CLOCK = 1748537300; // shortly after the RFC KB-JWT's iat
 
+    public function testNullSdAlgIsRejected(): void
+    {
+        // arrange
+        $jwt = self::issuerSigner()->sign(payload: ['_sd_alg' => null]);
+
+        // act + assert
+        fact(fn () => (new SdJwtVerifier)->verify($jwt . '~', self::issuerKey()))
+            ->throws(InvalidSdJwtException::class, '_sd_alg');
+    }
+
     public function testClockLeewayIsHonoured(): void
     {
         // arrange: exp is 10 seconds in the past, but leeway covers it

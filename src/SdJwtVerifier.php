@@ -213,7 +213,7 @@ final class SdJwtVerifier
 
     private function hashAlgorithm(stdClass $payload): string
     {
-        $algorithm = get_object_vars($payload)['_sd_alg'] ?? HashAlgorithm::DEFAULT;
+        $algorithm = property_exists($payload, '_sd_alg') ? $payload->_sd_alg : HashAlgorithm::DEFAULT;
 
         if (! is_string($algorithm)
             || ! in_array($algorithm, $this->allowedHashAlgorithms, true)
