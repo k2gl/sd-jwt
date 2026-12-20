@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Reject an explicit null `_sd_alg` claim in both verification and presentation building.
+  SHA-256 is the default only when the claim is absent (RFC 9901 Section 4.1.1).
+
 ## 1.2.0
 
 - `VerifiedSdJwt::undisclosedPaths()` — the JSON Pointers of the array elements whose

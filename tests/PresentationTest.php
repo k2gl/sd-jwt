@@ -21,6 +21,16 @@ use function K2gl\PHPUnitFluentAssertions\fact;
 #[CoversClass(Presentation::class)]
 final class PresentationTest extends SdJwtTestCase
 {
+    public function testNullSdAlgIsRejected(): void
+    {
+        // arrange
+        $jwt = self::issuerSigner()->sign(payload: ['_sd_alg' => null]);
+
+        // act + assert
+        fact(fn () => Presentation::of($jwt . '~'))
+            ->throws(InvalidSdJwtException::class, '_sd_alg');
+    }
+
     public function testExposesTheFullyDisclosedViewAndPaths(): void
     {
         // act

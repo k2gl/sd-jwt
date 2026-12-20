@@ -180,7 +180,7 @@ final class Presentation
 
     private static function hashAlgorithm(stdClass $payload): string
     {
-        $alg = get_object_vars($payload)['_sd_alg'] ?? HashAlgorithm::DEFAULT;
+        $alg = property_exists($payload, '_sd_alg') ? $payload->_sd_alg : HashAlgorithm::DEFAULT;
 
         if (! is_string($alg) || ! HashAlgorithm::isSupported($alg)) {
             throw new InvalidSdJwtException('Unsupported or malformed "_sd_alg" claim.');
