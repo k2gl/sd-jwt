@@ -35,7 +35,7 @@
     "phpunit/phpunit": "^10|^11|^12|^13",
     "phpstan/phpstan": "^2.1",
     "k2gl/phpunit-fluent-assertions": "^12|^13",
-    "k2gl/composer-attest": "^1.4",
+    "k2gl/composer-attest": "^1.5",
     "k2gl/composer-license-gate": "^1.0"
   },
   "config": {
@@ -47,7 +47,9 @@
   "extra": {
     "k2gl-attest": {
       "mode": "enforce",
-      "require-attestation-for": ["k2gl/dsse"]
+      "require-release-provenance-for": {
+        "k2gl/dsse": "k2gl/dsse/.github/workflows/attest.yml"
+      }
     },
     "k2gl-license-gate": {
       "mode": "warn",
